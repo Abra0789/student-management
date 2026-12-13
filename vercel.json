@@ -20,7 +20,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "student-frontend/$1"
+      "destination": "student-frontend/index.html"
     }
   ]
 }
