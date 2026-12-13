@@ -1,0 +1,12 @@
+import "reflect-metadata";
+import { DataSource } from "typeorm";
+import { Config } from "./env";
+import { Student } from "../models/Student";
+
+export const AppDataSource = new DataSource({
+  type: "postgres",
+  url: Config.DATABASE_URL,
+  entities: [Student],
+  synchronize: Config.NODE_ENV !== "production",
+  logging: false,
+});
