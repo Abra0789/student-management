@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "start:all": "npm run start:all --prefix student-frontend"
+  }
+}
