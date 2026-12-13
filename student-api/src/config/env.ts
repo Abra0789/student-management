@@ -12,4 +12,5 @@ export const Config = {
   PORT: Number(process.env.PORT) || 5000,
   NODE_ENV: process.env.NODE_ENV || "development",
   DATABASE_URL: required("DATABASE_URL"),
+  DB_SSL: process.env.DB_SSL === "true",
 };
