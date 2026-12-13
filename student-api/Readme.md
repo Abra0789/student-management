@@ -42,10 +42,15 @@ Student fields: `name`, `email`, `age`.
 
 ## Vercel deployment
 
-Set the Vercel project root to the repository root and add `DATABASE_URL` in the
-project's environment variables using a reachable hosted PostgreSQL connection
-string. Set `DB_SSL=true` when the database requires TLS. Vercel does not use
-the local `.env` file.
+Create a separate Vercel project with the root directory set to `student-api`.
+Add these environment variables to that project:
+
+- `DATABASE_URL`: a reachable hosted PostgreSQL connection string
+- `DB_SSL=true` when the database requires TLS
+- `FRONTEND_URL`: the deployed frontend origin, such as
+  `https://student-management.vercel.app`
+
+Vercel does not use the local `.env` file.
 
 ## Folder structure
 

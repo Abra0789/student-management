@@ -1,16 +1,16 @@
-# React + Vite
+# Student Manager frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite frontend for the Student API.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run the API and frontend locally as described in the repository setup instructions.
 
-## React Compiler
+## Vercel deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create a separate Vercel project with the root directory set to
+`student-frontend`. Set `VITE_API_URL` to the origin of the deployed API, for
+example `https://student-api.vercel.app` (no `/api/students` suffix).
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The frontend sends API requests to `${VITE_API_URL}/api/students`. If
+`VITE_API_URL` is unset, it uses `/api/students` for local proxy-based development.

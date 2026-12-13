@@ -13,4 +13,5 @@ export const Config = {
   NODE_ENV: process.env.NODE_ENV || "development",
   DATABASE_URL: required("DATABASE_URL"),
   DB_SSL: process.env.DB_SSL === "true",
+  FRONTEND_URL: process.env.FRONTEND_URL,
 };

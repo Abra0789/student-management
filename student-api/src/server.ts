@@ -1,5 +1,6 @@
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
+import cors from "cors";
 import helmet from "helmet";
 import { AppDataSource } from "./config/data-source";
 import { Config } from "./config/env";
@@ -8,6 +9,12 @@ import { logger } from "./middleware/logger";
 import studentRoutes from "./routes/studentRoutes";
 
 const app = express();
+const allowedOrigins = new Set(
+  [Config.FRONTEND_URL, "http://localhost:5173"]
+    .flatMap((value) => value?.split(",") ?? [])
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+);
 
 let dbReady: Promise<unknown> | null = null;
 
@@ -25,6 +32,13 @@ const ensureDb = async (_req: Request, _res: Response, next: NextFunction) => {
 };
 
 app.use(logger);
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      callback(null, !origin || allowedOrigins.has(origin));
+    },
+  }),
+);
 app.use(helmet());
 app.use(express.json({ limit: "10kb" }));
 
