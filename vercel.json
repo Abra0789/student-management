@@ -9,18 +9,19 @@
       "src": "student-frontend/package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "dist"
+        "distDir": "dist",
+        "routePrefix": "/"
       }
     }
   ],
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "student-api/src/server.ts"
+      "destination": "/student-api/src/server.ts"
     },
     {
       "source": "/(.*)",
-      "destination": "student-frontend/index.html"
+      "destination": "/index.html"
     }
   ]
 }
