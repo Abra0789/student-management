@@ -8,6 +8,7 @@ export const AppDataSource = new DataSource({
   url: Config.DATABASE_URL,
   ssl: Config.DB_SSL,
   entities: [Student],
-  synchronize: Config.NODE_ENV !== "production",
+  synchronize: Config.NODE_ENV !== "production" && !process.env.VERCEL,
   logging: false,
+  poolSize: 5,
 });

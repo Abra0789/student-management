@@ -1,27 +1,24 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "student-api/src/server.ts",
-      "use": "@vercel/node"
+  "services": {
+    "frontend": {
+      "root": "student-frontend/"
     },
-    {
-      "src": "student-frontend/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "dist",
-        "routePrefix": "/"
-      }
+    "backend": {
+      "root": "student-api/"
     }
-  ],
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/student-api/src/server.ts"
+      "destination": {
+        "service": "backend"
+      }
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": {
+        "service": "frontend"
+      }
     }
   ]
 }
