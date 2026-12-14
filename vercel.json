@@ -4,7 +4,9 @@
       "root": "student-frontend/"
     },
     "backend": {
-      "root": "student-api/"
+      "root": "student-api/",
+      "framework": "express",
+      "entrypoint": "src/server.ts"
     }
   },
   "rewrites": [
